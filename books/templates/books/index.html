@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Book Library</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 20px auto; padding: 0 10px; }
+        .box { background: #f4f4f4; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        input { width: 95%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #007bff; color: white; padding: 10px; border: none; width: 100%; border-radius: 4px; cursor: pointer; }
+        li { background: #eee; margin: 5px 0; padding: 8px; border-radius: 4px; list-style: none; }
+    </style>
+</head>
+<body>
+    <h2>📚 My Book Library</h2>
+    
+    <div class="box">
+        <h3>Add a New Book</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Book Title" required>
+            <input type="text" name="author" placeholder="Author Name" required>
+            <button type="submit">Save Book</button>
+        </form>
+    </div>
+
+    <h3>Current Books:</h3>
+    <ul>
+        {% for book in books %}
+            <li><strong>{{ book.title }}</strong> by {{ book.author }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
+
